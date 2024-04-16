@@ -45,7 +45,7 @@ For this study, we introduced the following software tools.
     <td>Statistical Parametric Mapping 12(SPM12)</td>
     <td>The Wellcome Centre for Human Neuroimaging, UCL</td>
     <td>MRI data analysis</td>
-    <td>[https://www.fil.ion.ucl.ac.uk/spm](https://www.fil.ion.ucl.ac.uk/spm)</td>    
+    <td>https://www.fil.ion.ucl.ac.uk/spm</td>    
   </tr>
   <tr>
     <td>2</td>
