@@ -45,71 +45,70 @@ For this study, we introduced the following software tools.
     <td>Statistical Parametric Mapping 12(SPM12)</td>
     <td>The Wellcome Centre for Human Neuroimaging, UCL</td>
     <td>MRI data analysis</td>
-    <td>https://www.fil.ion.ucl.ac.uk/spm</td>    
+    <td>[https://www.fil.ion.ucl.ac.uk/spm](https://www.fil.ion.ucl.ac.uk/spm)</td>    
   </tr>
   <tr>
     <td>2</td>
     <td>MarsBaR region of interest toolbox for SPM</td>
     <td> </td>
     <td>Brain Reference Registration</td>
-    <td>http://marsbar.sourceforge.net/</td>  
+    <td>[http://marsbar.sourceforge.net/](http://marsbar.sourceforge.net/)</td>  
   </tr>
   <tr>
     <td>3</td>
     <td>MRIcroGL</td>
     <td>Chris Rorden, Neuropsychology Lab, University of South Carolina</td>
     <td>3D visualization of MRI data</td>
-    <td>https://www.nitrc.org/projects/mricrogl/</td>  
+    <td>[https://www.nitrc.org/projects/mricrogl](https://www.nitrc.org/projects/mricrogl)/</td>  
   </tr>
   <tr>
     <td>4</td>
     <td>Probabilistic Threshold-free Cluster Enhancement (pTFCE) [1]</td>
     <td>Tamás Spisák</td>
     <td>A cluster-enhancement method</td>
-    <td>https://spisakt.github.io/pTFCE/</td>  
+    <td>[https://spisakt.github.io/pTFCE/](https://spisakt.github.io/pTFCE/)</td>  
   </tr>
   <tr>
     <td>5</td>
     <td>Allen Brain Atlas</td>
     <td>Allen Brain Institutes</td>
     <td>Reference atlas, 5HT projection map, 5HT receptor gene expressions</td>
-    <td>https://portal.brain-map.org/</td>  
+    <td>[https://portal.brain-map.org/](https://portal.brain-map.org/)</td>  
   </tr>
   <tr>
     <td>6</td>
     <td>Templates for In Vivo Mouse Brain [2]</td>
     <td>Keigo Hikishima (k-hikishima@ aist.go.jp)</td>
     <td>Mouse brain templates for registration and normalization</td>
-    <td>https:// www.nitrc.org/ projects/tpm_mouse</td>  
+    <td>[https:// www.nitrc.org/ projects/tpm_mouse](https:// www.nitrc.org/ projects/tpm_mouse)</td>  
   </tr>
   <tr>
     <td>7</td>
     <td>Gramm [3]</td>
     <td>Pierre Morel</td>
     <td>Visualization of Plotting</td>
-    <td>https://github.com/piermorel/gramm</td>  
+    <td>[https://github.com/piermorel/gramm](https://github.com/piermorel/gramm)</td>  
   </tr>
   <tr>
     <td>8</td>
     <td>in-house analysis programs</td>
     <td>Hiro Taiyo Hamada (hiroaki.hamada@oist.jp)</td>
     <td>Analysis for time series, Behavioral analysis</td>
-    <td>https://github.com/Taiyou/OptofMRI_5HT</td>  
+    <td>[https://github.com/Taiyou/OptofMRI_5HT](https://github.com/Taiyou/OptofMRI_5HT)</td>  
   </tr>
   <tr>
     <td>9</td>
     <td>MATLAB2020b</td>
     <td>MathWorks</td>
     <td>Main analyses and data visualization</td>
-    <td>https://mathworks.com/</td>  
+    <td>[https://mathworks.com/](https://mathworks.com/)</td>  
   </tr>
   <tr>
     <td>10</td>
     <td>A CBV opfMRI dataset</td>
     <td>Joanes Grandjean</td>
     <td>Analysis for functional maps</td>
-    <td>https://doi.org/10.18112/openneuro.ds001541.v1.1.2
-https://doi.org/10.34973/raa0-5z29</td>  
+    <td>[https://doi.org/10.18112/openneuro.ds001541.v1.1.2 https://doi.org/10.34973/raa0-5z29](https://doi.org/10.18112/openneuro.ds001541.v1.1.2 https://doi.org/10.34973/raa0-5z29)</td>  
   </tr> 
 </table>
 
