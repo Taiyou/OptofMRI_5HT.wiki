@@ -64,7 +64,7 @@ Different 5-HT receptor subtypes contribute differently to the observed activati
 
 ### MRI Acquisition
 
-- **Field strength**: 9.4 T (Bruker BioSpec)
+- **Field strength**: 11.7 T (Bruker BioSpec)
 - **Sequence**: BOLD-fMRI (GE-EPI)
 - **Resolution**: 0.2 × 0.2 × 0.5 mm³
 - **TR/TE**: 1000/15 ms
