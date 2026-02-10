@@ -11,6 +11,7 @@ This repository contains analysis code for the optogenetic fMRI study stimulatin
 - 🔬 [Analysis Pipeline](Analysis-Pipeline)
 - 🧠 [Regions of Interest (ROIs)](ROIs)
 - 📊 [Figure Generation Guide](Figure-Generation)
+- 🗺️ [Allen Brain Atlas Normalization](Allen-Brain-Atlas-Normalization)
 
 ## External Resources
 
