@@ -34,6 +34,20 @@ AllenBrainAtlas/normalization/
 └── HTR2c.nii                       # 5-HT2C receptor expression map
 ```
 
+## Data Availability
+
+| File | Size | Storage | Access |
+|------|------|---------|--------|
+| `atlasVolume.nii` | 588 MB | Git LFS | Available upon request |
+| Other NIfTI files | 1–18 MB each | Not in repository | Available upon request |
+
+`atlasVolume.nii` is stored in the repository via **Git LFS** (Large File Storage). Due to its large size, it is not automatically downloaded with a standard `git clone`. To obtain this file:
+
+1. **Install Git LFS**: `git lfs install`
+2. **Pull LFS files**: `git lfs pull`
+
+For other NIfTI files not included in the repository (template, receptor maps, intermediate files), please contact **Hiro Taiyo Hamada** (hiroaki.hamada@oist.jp) to request access.
+
 ## Prerequisites
 
 ### Required Software

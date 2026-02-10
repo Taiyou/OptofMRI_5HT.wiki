@@ -374,6 +374,12 @@ doOneROIExtract('newAtlas_roi.nii', 872, 'DRN.nii');
               └──────────────────────┘
 ```
 
+## Data Availability
+
+The NIfTI files in this directory (`ABA_ROI.nii`, `atlas.nii`, `newAtlas_roi.nii`, `newatlas.nii`, `NormalizedAnno2.nii`, `PVT.nii`) are **not tracked in the git repository** due to their size (~11 MB each). The scripts and label files are available in the repository.
+
+To obtain the NIfTI data files, please contact **Hiro Taiyo Hamada** (hiroaki.hamada@oist.jp).
+
 ## Relationship to Other Modules
 
 - **Input from**: [Allen Brain Atlas Normalization](Allen-Brain-Atlas-Normalization) — provides `NormalizedAnno2.nii`
