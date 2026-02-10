@@ -36,17 +36,18 @@ AllenBrainAtlas/normalization/
 
 ## Data Availability
 
-| File | Size | Storage | Access |
-|------|------|---------|--------|
-| `atlasVolume.nii` | 588 MB | Git LFS | Available upon request |
-| Other NIfTI files | 1–18 MB each | Not in repository | Available upon request |
+All files in this directory are included in the repository.
 
-`atlasVolume.nii` is stored in the repository via **Git LFS** (Large File Storage). Due to its large size, it is not automatically downloaded with a standard `git clone`. To obtain this file:
+| File | Size | Storage |
+|------|------|---------|
+| `atlasVolume.nii` | 588 MB | Git LFS |
+| Other NIfTI files | 1–18 MB each | Standard git |
+| R scripts | < 5 KB each | Standard git |
+
+`atlasVolume.nii` is stored via **Git LFS** (Large File Storage) and is not automatically downloaded with a standard `git clone`. To obtain this file:
 
 1. **Install Git LFS**: `git lfs install`
 2. **Pull LFS files**: `git lfs pull`
-
-For other NIfTI files not included in the repository (template, receptor maps, intermediate files), please contact **Hiro Taiyo Hamada** (hiroaki.hamada@oist.jp) to request access.
 
 ## Prerequisites
 
@@ -66,25 +67,44 @@ For other NIfTI files not included in the repository (template, receptor maps, i
 - **T2 brain template**: `T2_brain_template_mouse.nii` from Hikishima et al. (2017)
 - **5-HT receptor expression maps**: `HTR1a.nii`, `HTR1b.nii`, `HTR1f.nii`, `HTR2a.nii`, `HTR2c.nii`
 
+## Known Issues in Scripts
+
+The R scripts contain several issues from iterative development. Users should be aware of these before running:
+
+### `AllenAtlasNorm.r`
+
+- **Uncommenting required**: Lines 26–29 (`fi2`–`fi5` for HTR receptor maps) are commented out, but lines 35–38 and 49–52 reference these variables without comments. To process receptor maps, uncomment the variable definitions on lines 26–29.
+- **Variable overwrite**: `mi` is assigned on line 24 (`T2_template_revised.nii`) and immediately overwritten on line 31 (`T2_brain_template_mouse.nii`). The actually used template is `T2_brain_template_mouse.nii`.
+
+### `TemplateNorm..R`
+
+- **Syntax error on line 29**: `fin < - resampleImage(...)` has a space in the assignment operator (`< -` instead of `<-`). This will cause a parse error.
+- **Filename typo**: Line 32 writes `"resampledTempalte.nii"` (typo) but line 35 reads `"resampledTemplate.nii"` (correct spelling). The write filename must be corrected to match.
+
 ## Pipeline: Allen Atlas → T2 Template (`AllenAtlasNorm.r`)
 
 This is the primary normalization used in the study. It brings Allen Brain Atlas data (atlas volume, annotation labels, receptor expression maps) into the fMRI template space.
 
 ### Step 1: Resampling
 
-Resample the moving image to match the target geometry using `resampleImage()` and `resampleImageToTarget()`:
+Resample images to match the target geometry using `resampleImage()` and `resampleImageToTarget()`:
 
 ```r
 library(ANTsR)
 
-mi <- antsImageRead("T2_brain_template_mouse.nii")   # Fixed (target)
-fi <- antsImageRead("atlasVolume.nii")                # Moving (atlas)
+mi <- antsImageRead("T2_brain_template_mouse.nii")   # Fixed (target template)
+fi <- antsImageRead("atlasVolume.nii")                # Atlas volume (for registration)
 
-# Resample to match voxel dimensions
-finn <- resampleImage(mi, c(456, 528, 320), TRUE, 0)
-resampled1 <- resampleImageToTarget(finn, mi)
-antsImageWrite(resampled1, "resampledAnno.nii")
+# Resample atlas to target dimensions and match geometry
+resampled <- resampleImageToTarget(fi, mi)
+antsImageWrite(resampled, "resampledAtlas.nii")
+
+# Similarly for annotation volume
+# resampled1 <- resampleImageToTarget(annotation, mi)
+# antsImageWrite(resampled1, "resampledAnno.nii")
 ```
+
+**Note**: The actual script resamples the template (`mi`) rather than the atlas, then uses `resampleImageToTarget` to align geometries. The key output files are `resampledAtlas.nii` and `resampledAnno.nii`.
 
 ### Step 2: Reorientation (Manual)
 
@@ -149,13 +169,15 @@ finht1b <- resampleImage(fi2, c(58, 67, 41), TRUE, 0)
 
 This reverse normalization registers the fMRI template into Allen Atlas space, useful for mapping fMRI results back to the atlas coordinate system.
 
+**Warning**: This script contains known bugs (see [Known Issues](#known-issues-in-scripts) above). Fix the assignment operator and filename typo before running.
+
 ```r
 fi <- antsImageRead("atlasVolume.nii")               # Fixed (Allen Atlas)
 mi <- antsImageRead("T2_brain_template_mouse.nii")    # Moving (T2 template)
 
 # Resample template to atlas space
 resampled <- resampleImageToTarget(mi, fi)
-antsImageWrite(resampled, "resampledTemplate.nii")
+antsImageWrite(resampled, "resampledTemplate.nii")    # Note: fix typo in original script
 
 # Register
 nfi <- antsImageRead("resampledTemplate.nii")

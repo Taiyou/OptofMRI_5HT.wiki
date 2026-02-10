@@ -38,9 +38,21 @@ ID, ROIname, ROIs, ROI name from Allen Brain Atlas
 | `ROIs` | Array of sub-structure ABA IDs grouped under this region (e.g., `[303 311 451]`) |
 | `ROI name from Allen Brain Atlas` | Full anatomical name from ABA |
 
+### Known Issues in `newLabel.txt`
+
+| Line | Issue | Details |
+|------|-------|---------|
+| 4 | Missing space in ROIs | `844882` should be `844 882` (PMA sub-structure IDs) |
+| 103, 138 | Duplicate entry | `OT` (ID=754, Olfactory tubercle) appears twice |
+| 115, 120 | Duplicate entry | `ILM` (ID=51, Intralaminar nuclei) appears twice |
+| 119, 114 | Duplicate entry | `MTN` (ID=571, Midline group) appears twice |
+| 114 | Category mismatch | `PVT` (Paraventricular thalamus) is listed near hypothalamus entries but is anatomically a thalamic structure |
+
+The duplicates do not cause errors in `doAllROIextract.m` (only the primary `ID` column is matched, not `ROIname`), but they result in the later duplicate overwriting the earlier entry when `type=2` is used.
+
 ### Brain Region Categories
 
-The label file defines **194 brain regions** organized into the following categories:
+The label file defines **194 rows** (with some duplicates) organized into the following categories:
 
 #### Isocortex (54 regions)
 
@@ -50,6 +62,7 @@ The label file defines **194 brain regions** organized into the following catego
 | SomatoMA | Somatomotor areas | 500 |
 | PMA | Primary motor area | 985 |
 | SMA | Secondary motor area | 993 |
+| SomatoSA | Somatosensory area | 453 |
 | PSSA | Primary somatosensory area | 322 |
 | PSSA_barrel | Primary somatosensory area, barrel field | 329 |
 | PSSA_nose | Primary somatosensory area, nose | 353 |
@@ -57,10 +70,13 @@ The label file defines **194 brain regions** organized into the following catego
 | PSSA_mouth | Primary somatosensory area, mouth | 345 |
 | PSSA_uplimb | Primary somatosensory area, upper limb | 369 |
 | PSSA_trunk | Primary somatosensory area, trunk | 361 |
+| PSSA_unassigned | Primary somatosensory area, unassigned | 1231 |
+| RLLVA | Rostrolateral lateral visual area | 1221 |
 | SupplementalSSA | Supplemental somatosensory area | 378 |
 | GustatoryA | Gustatory area | 1057 |
 | VisceralA | Visceral area | 677 |
 | DorsalAA | Dorsal auditory area | 1011 |
+| LaterolAVA | Laterolateral anterior visual area | 1241 |
 | PrimaryAA | Primary auditory area | 1002 |
 | PostAA | Posterior auditory area | 1027 |
 | VentAA | Ventral auditory area | 1018 |
@@ -71,11 +87,14 @@ The label file defines **194 brain regions** organized into the following catego
 | lVA | Lateral visual area | 409 |
 | plVA | Posterolateral visual area | 425 |
 | pmVA | Posteromedial visual area | 533 |
+| limA | Laterointermediate area | 1251 |
+| PosthA | Postrhinal area | 1261 |
 | ACC | Anterior cingulate area | 31 |
 | dACC | Dorsal anterior cingulate area | 39 |
 | vACC | Ventral anterior cingulate area | 48 |
 | prelimbic | Prelimbic area | 972 |
 | infralimbic | Infralimbic area | 44 |
+| orbital | Orbital area | 714 |
 | lateralOA | Lateral orbital area | 723 |
 | medialOA | Medial orbital area | 731 |
 | ventralOA | Ventral orbital area | 738 |
@@ -83,7 +102,12 @@ The label file defines **194 brain regions** organized into the following catego
 | dRSC | Dorsal retrosplenial area | 879 |
 | vRSC | Ventral retrosplenial area | 886 |
 | lAgranularRSC | Lateral agranular retrosplenial area | 894 |
+| mmAVA | Mediomedial anterior visual area | 1281 |
+| mmpVA | Mediomedial posterior visual area | 1288 |
+| medialVA | Medial visual area | 1301 |
 | PPAC | Posterior parietal association areas | 22 |
+| AnteriorA | Anterior area | 1308 |
+| rlVA | Rostrolateral visual area | 417 |
 | TAA | Temporal association areas | 541 |
 | PerirhinalA | Perirhinal area | 922 |
 | EctorhinalA | Ectorhinal area | 895 |
@@ -145,7 +169,7 @@ The label file defines **194 brain regions** organized into the following catego
 | CA3 | Field CA3 | 463 |
 | DG | Dentate gyrus | 726 |
 
-#### Thalamus (16 regions)
+#### Thalamus (20 regions)
 
 | Abbreviation | Full Name | ABA ID |
 |-------------|-----------|--------|
@@ -162,11 +186,15 @@ The label file defines **194 brain regions** organized into the following catego
 | dAM | Interanterodorsal nucleus | 1113 |
 | LD | Lateral dorsal nucleus | 155 |
 | MD | Mediodorsal nucleus | 362 |
+| STM | Submedial nucleus | 366 |
+| PVT | Paraventricular thalamus | 149 |
 | RT | Reticular nucleus | 262 |
+| LAT | Lateral group of the dorsal thalamus | 138 |
 | MTN | Midline group | 571 |
 | ILM | Intralaminar nuclei | 51 |
+| EPI | Epithalamus | 958 |
 
-#### Hypothalamus (10 regions)
+#### Hypothalamus (9 regions)
 
 | Abbreviation | Full Name | ABA ID |
 |-------------|-----------|--------|
@@ -179,7 +207,8 @@ The label file defines **194 brain regions** organized into the following catego
 | MPN | Medial preoptic nucleus | 515 |
 | PM | Premammillary nucleus | 263 |
 | VMH | Ventromedial hypothalamic nucleus | 693 |
-| PVT | Paraventricular thalamus | 149 |
+
+**Note**: `PVT` (Paraventricular thalamus, ID=149) appears in the label file adjacent to hypothalamus entries but is anatomically a thalamic midline nucleus. In the label file it is listed at line 114 between the thalamus and hypothalamus sections.
 
 #### Midbrain & Brainstem (21 regions)
 
@@ -248,7 +277,7 @@ The label file defines **194 brain regions** organized into the following catego
 | PFL | Paraflocculus | 1041 |
 | FL | Flocculus | 1049 |
 
-#### Fiber Tracts & Other Structures (18 regions)
+#### Fiber Tracts & Other Structures (20 regions)
 
 | Abbreviation | Full Name | ABA ID |
 |-------------|-----------|--------|
@@ -270,6 +299,8 @@ The label file defines **194 brain regions** organized into the following catego
 | eps | Extrapyramidal fiber systems | 1000 |
 | mfbs | Medial forebrain bundle system | 991 |
 | VS | Ventricular systems | 73 |
+| grv (1032) | Grooves of the cerebral cortex | 1032 |
+| grv (1040) | Grooves of the cerebellar cortex | 1040 |
 
 ## MATLAB Scripts
 
@@ -301,11 +332,15 @@ doAllROIextract(roipath, datapath, filename, 2);
 ```
 
 **Behavior:**
-1. Reads the label file as a CSV table
-2. Loads the normalized annotation NIfTI volume
-3. For each row in the label file, finds voxels matching the ABA `ID`
+1. Reads the label file as a CSV table using `readtable(roipath, 'Delimiter', ',')`
+2. Loads the normalized annotation NIfTI volume using `load_untouch_nii(datapath)`
+3. For each row in the label file, finds voxels matching the primary `ID` column value
 4. Creates a new volume with either the original IDs (`type=1`) or sequential row indices (`type=2`)
 5. Saves the resulting atlas as a NIfTI file
+
+**Note**: The in-code docstring example (`roipath = '~/ABA_ROI.nii'`) is misleading — `roipath` should point to the text label file, not a NIfTI file. The usage example above is correct.
+
+**Note on `type=2`**: When using sequential IDs, the ROI ID assigned is the row number in the label file (1-indexed). If duplicate entries exist in the label file (e.g., OT, ILM, MTN), the later entry overwrites the earlier one.
 
 ### `doOneROIExtract.m` — Single ROI Extraction
 
